@@ -1,6 +1,6 @@
 ## Folder Hierarchy
 
-* In the root directory, the only file you should touch is `wp-config.php`. Everything else could be rewritten with an upgrade. 
+* In the root directory, the only file you should touch is `wp-config.php`. Everything else could be rewritten with an upgrade.
 * `/wp-admin` is the admin dashboard, AJAX calls should all go through `admin-ajax.php`
 * `/wp-includes` is where the built-in functions are
 * `/wp-content` is where all of the customization is
@@ -92,3 +92,142 @@ Gives you commands like:
 ```bash
 wp scaffold plugin-tests name-of-plugin-here
 ```
+
+## Plugins
+
+* Frontmatter shows up on the dashboard
+* You can extend existing plugins with addons, which may use hooks and filters for the plugins
+
+Example:
+
+```php
+<?php
+/**
+ * Plugin Name: My Plugin
+ * Plugin URI: https://bwawwp.com/my-plugin/
+ * Description: This thing rocks
+ * Author: Kyle Coberly
+ * Version: 1.0.0
+ * Author URI: kylecoberly.com
+ * License: GPL-2.0+
+ * License URI: http://ww.gnu.org/licenses/gpl-2.0.txt
+*/
+function some_plugin(){
+  echo "<h1>Can't stop; won't stop</h1>";
+}
+
+add_action('wp_footer', 'some_plugin')
+?>
+```
+
+### Suggested File Structure
+
+```
+adminpages/ (only backend)
+classes/ (should be named class.ClassName.php)
+css/
+  |-admin.css (only what you would need with no theme at all)
+  |-frontend.css (only what you would need with no theme at all)
+js/
+images/
+includes/ (all PHP files needed by your plugin)
+  |-lib/ (third-party)
+  |-functions.php (helper code, not core logic)
+pages/ (only frontend)
+services/ (PHP code for AJAX calls)
+scheduled/ (for crons or other intervals)
+my-plugin.php (entrypoint)
+```
+
+### Common Helpers
+
+Loading CSS and JS:
+
+```php
+function load_a_style(){
+  wp_enqueue_style(
+    'name-of-script',
+    plugins_url('css/file-path.css, __FILE__),
+    array(),
+    VERSION_NUMBER_HERE,
+    'screen'
+  );
+}
+function load_a_script(){
+  wp_enqueue_script(
+    'name-of-script',
+    plugins_url('js/file-path.js', __FILE__),
+    array('dependent-script'),
+    VERSION_NUMBER_HERE
+  );
+}
+function add_a_menu_page()
+  add_menu_page(
+    'Page Title',
+    'Menu Title',
+    'capability_required_to_show_page', // eg. manage_options
+    'menu-slug',
+    'reports_page' // callable
+  );
+}
+function reports_page(){
+  require_once dirname( __FILE__ ) . "/adminpages/reports.php";
+}
+
+add_action('wp_enquque_scripts', 'load_a_script');
+add_action('wp_enquque_scripts', 'load_a_style);
+```
+
+WordPress Loop:
+
+```php
+global $post; // All post data
+global $authordata; // Author of a post
+global $wp_query // All post content for the page you're on
+global $current_user
+```
+
+## Queries
+
+```php
+global $wpdb
+$wpdb->query() // Query the DB directly, returns a bunch of different things
+$wpdb->prepare($query, $params) // Prepared statements, uses %s, %f, %s, and the literal %%
+$wpdb->result() 
+$wpdb->insert_id()
+$wpdb->get_results($query, $output_type) // number/associative, array/object
+$wpdb->get_col($query, $column_offset) // Pluck, eg. ids
+$wpdb->get_row($query, $output_type, 0) // Get first record
+$wpdb->insert(
+  $wpdb->my_table_name
+  array("name" => $name, "id" => $id),
+  array($s, $d)
+) // Auto-escaped
+$wpdb->replace($name, $data, $types) // Overwrites any row with same keys as $data
+$wpdb->update($table, $data, $where)
+```
+
+## Themes
+
+Files needed for the WordPress Loop:
+
+* `index.php`
+* `archive.php`
+* `category.php`
+* `tag.php`
+* `single.php`
+* `page.php`
+
+## Popular Plugins
+
+* Admin Columns - Manages what columns are displayed on posts, users, comments, media, and CPT
+* Advanced Custom Fields - Adds custom fields for any post type
+* BadgeOS/GamiPress - Adds achievements
+* Posts 2 Posts - M:N Relationships between posts
+* Members - User roles
+* W3 Total Cache - Caching for performance
+* Yoast SEO - Auto SEO optimization
+* Gravity Forms - Custom contact forms
+* BackupBuddy - Backup your WP instance
+* WP All Import - Import CSV or XML data into WP
+* BuddyPress - Social Media
