@@ -136,9 +136,35 @@ The standard goldilocks problem:
 
 To unpack a standard, look at the key recurring nouns, verbs, and adjectives. You're looking for an abstract, transferrable understanding.
 
+Prioritize:
+
+1. Big ideas and core tasks
+  * Assess using transfer tasks
+2. Stuff that's important to know and do
+  * Enabling knowledge for transfer tasks
+3. Stuff that's worth being familiar with
+  * Assess using traditional means
+
 ### Big Ideas
 
-"Conceptual velcro", the linchpin that holds the wheel on the axle. They're chosen for their power to explain wide varieties of ideas.
+"Conceptual velcro", the linchpin that holds the wheel on the axle. They're chosen for their power to explain wide varieties of ideas. Big isn't "vast", nor is it "basic." It's core. They're generally not obvious and may even be counter-intuitive.
+
+| Basic | Core |
+| --- | --- |
+| Graphs | "Best fit" curves |
+| Story | Meaning projected onto a story |
+| Offense and defense | Spreading the defense |
+| Fact vs Opinion | Credible theses |
+
+Big ideas are:
+
+* Broad and abstract
+* Represented by one or two words
+* Universal in application
+* Timeless
+* Represented by many examples that share common attributes
+
+In pedagogy, these often manifest as themes, concepts, ongoing debates, paradoxes, theories, underlying assumptions, recurring questions, or principles
 
 ### Core Tasks
 

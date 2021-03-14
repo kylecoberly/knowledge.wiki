@@ -53,6 +53,7 @@
 ## Career Advice
 
 * [[Career Advice]]
+* [[So Good They Can't Ignore You]]
 
 ## To Finish
 
