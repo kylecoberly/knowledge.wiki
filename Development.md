@@ -36,6 +36,10 @@
 * [[Ruby]]
 * [[Rails]]
 
+## PHP
+
+* [[Building Web Apps With WordPress]]
+
 ## Go
 
 * [[Go]]
