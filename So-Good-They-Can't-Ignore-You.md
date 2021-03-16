@@ -14,6 +14,12 @@ The things that make work great and rare and valuable, so you need to have somet
 
 To develop your career capital, you need deliberate practice, not just experience.
 
+Disqualifiers for applying the craftsman mindset:
+
+1. The job presents few opportunities to distinguish yourself by developing skills that are rare and valuable
+2. The job focuses you on something that you think is useless or even actively bad for the world
+3. The job forces you to work with people you really dislike
+
 ## Rule 3: Turn Down A Promotion
 
 Don't pursue control of your working life until you have something valuable to offer in exchange.
