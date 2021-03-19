@@ -35,3 +35,5 @@ Don't pursue control of your working life until you have something valuable to o
 You need a mission, but you discover it. You can't clearly define it without lots of career capital first. The best ideas for missions are in the "adjacent possible", which is only visible from the cutting edge of a field (and you can only get to the cutting edge by developing career capital).
 
 Once you have a mission, test it with small bets to generate feedback. Then, apply the **law of remarkability**: You mission must literally compel people to remark about it, and it must be launched in a venue where it is convenient for people to do so.
+
+This book was rad!
