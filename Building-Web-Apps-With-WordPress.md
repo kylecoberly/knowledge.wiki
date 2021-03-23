@@ -97,6 +97,8 @@ wp scaffold plugin-tests name-of-plugin-here
 
 * Frontmatter shows up on the dashboard
 * You can extend existing plugins with addons, which may use hooks and filters for the plugins
+* You should have one primary plugin for your app code
+* Any modular thing that could be useful in another project should be a separate plugin
 
 Example:
 
@@ -209,14 +211,146 @@ $wpdb->update($table, $data, $where)
 
 ## Themes
 
-Files needed for the WordPress Loop:
+* You should have one primary theme for the frontend.
+* WordPress scans all of the `.php` files in your active theme's directory for templates. Any file with `Template Name: Whatever` in the frontmatter will be available as a template
+* If your users must activate a plugin for a theme to work, you should probably put the plugin related stuff in a parent theme and the view stuff in a child theme.
+* `index.php` is the fallback for all page loads, and with `style.css` is the only required file for a theme
+* You can make single- and archive- versions of any custom post type: `single-<post-type>.php`, `archive-<post-type>.php`
+* Templates are loaded after WordPress's `init` and `wp` actions have fired
+
+### Theme Files
 
 * `index.php`
+* `404.php`
+* `author.php`
 * `archive.php`
+* `attachment.php`
+* `comments.php`
+* `date.php`
+* `footer.php`
+* `front-page.php`
+* `functions.php`
+* `header.php`
+* `home.php`
+* `image.php`
+* `search.php`
+* `sidebar.php`
 * `category.php`
 * `tag.php`
+* `taxonomy.php`
 * `single.php`
+* `single-{post-type}.php`
 * `page.php`
+
+### Loading Files
+
+To load a file, use the `get_{type}()` method:
+
+```php
+get_header(); // Loads `header.php`
+get_header("alternate"); // Loads `header-alternate.php`
+
+comments_template(); // Loads `comments.php`
+get_search_form(); // Loads `searchform.php`
+```
+
+### Functions
+
+```
+/includes/functions.php
+/includes/settings.php
+/includes/sidebars.php
+```
+
+### Theme Frameworks
+
+* `_s` (Underscores) - Not a parent theme, but a starting place for building a parent theme
+* Memberlite - For member-driven sites, good for designers
+* Genesis - Parent theme, very abstracted, good for lite customization
+
+### Template Layouts
+
+You can use the `the_content` hook to wrap content:
+
+```php
+<?php
+function template($content){
+  ob_start();
+  ?>
+    <p>This will go after whatever</p>
+  <?php
+  $template_content = ob_get_contents();
+  ob_end_clean();
+
+  return $content . $template_content;
+}
+?>
+```
+
+* You can achieve something similar with "short codes", which are simple syntax for embedding images, quizzes, API data, etc.
+* You can use `locate_template` to find something that may have been overridden by a user
+* You can also look up specific templates and send data to them:
+
+```php
+get_template_part('templates/some_content', 'function_to_process_template')
+```
+
+### Menus
+
+* Allows users to control items from dashboard
+
+```php
+// Register
+register_nav_menu($slug, $long_name);
+register_nav_menus(array($slug => $long_name));
+
+// Consume
+wp_nav_menu(array('theme_location' => 'main'));
+```
+
+## Styles
+
+* Loaded in a `style.css` file, which is automatically enqueued.
+* Version your CSS so the files can be fingerprinted
+* You can use `wp_enqueue_style()` to load up individual CSS files
+* You can use media queries for responsiveness, and also pass them into `wp_enqueue_style`
+
+Looks for the following frontmatter:
+
+```php
+/*
+Theme Name: Name
+Theme URI: https://uri
+Author: Kyle Coberly
+Author URI: https://kylecoberly.com
+Description: Site
+Version: 1.4
+License: MIT
+License URI: https://mitlicense.org
+Text Domain: name
+Tags: comma, separated, list
+*/
+```
+
+## Browser Detection
+
+Built-in globals:
+
+* `$is_lynx`
+* `$is_gecko`
+* `$is_winIE`
+* `$is_macIE`
+* `$is_opera`
+* `$is_NS4`
+* `$is_safari`
+* `$is_chrome`
+* `$is_iphone`
+* `$is_IE`
+* `$is_apache`
+* `$is_IIS`
+* `$is_iis7`
+* `wp_is_mobile()`
+* `get_browser()` // Use with caution
 
 ## Popular Plugins
 
