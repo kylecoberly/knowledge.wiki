@@ -166,8 +166,18 @@ Big ideas are:
 
 In pedagogy, these often manifest as themes, concepts, ongoing debates, paradoxes, theories, underlying assumptions, recurring questions, or principles
 
-### Core Tasks
+We prioritize big ideas and core tasks, then stuff that's important to know and do (that enable understanding), and then things that are worth being familiar with (broad-brush topics well-suited for quizzes).
 
+How do you make an idea that's big and important to an expert _seem_ big and important to a novice? They aren't just definitions to be learned- they need to be constantly reexamined and requestioned.
+
+Even with skills, understanding is required. _Why_ does the skill work?
+
+### Degrees of Transfer
+
+4. The task looks unfamiliar or even puzzling and is presented without cues. Success depends on "far transfer." It requires working through additional problems that aren't obvious at first.
+3. The task looks unfamiliar, but is presented with cues. Success depends on recalling which recent learning is needed ("near transfer"). The learner applies known solutions.
+2. The task is presented with explicit reference to ideas or topics, but no reference is made to the specific rule or formula that applies. The only transfer required is knowing which rule to apply and swapping out variables.
+1. The task is presented so that a student just needs to follow the directions, no transfer required.
 
 ## The Six Facets of Understanding
 
