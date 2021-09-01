@@ -55,6 +55,7 @@
 * [[Behavior-Driven Development with Cucumber]] - Richard Lawrence
 * [[XP-Explained]] - Beck
 * [[Refactoring]] - Martin
+* [[Domain-Driven Design]] - Eric Evans
 
 ## Testing
 
