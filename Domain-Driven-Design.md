@@ -25,3 +25,13 @@ Technical experts and domain experts will always have some language of their own
 Diagrams are meant to facilitate discussion. They shouldn't be considered comprehensive or authoritative, and they should have as little detail as possible.
 
 If you use written documents, they shouldn't be redundant with code. They should illustrate simple versions of high-level ideas, or explain difficult domain concepts visually. They should "work for a living", meaning that no one should update a diagram just to update it; it should be updated as it's used.
+
+## Binding Model and Implementation
+
+Models need to be expressed in code to be useful. If the modelers and the coders are different people, these are bound to get out of sync.
+
+Modeling pretty much needs to be done in an OO language because the language needs to directly support modeling. Objects can't just be fancy data structures, they need to capture behavior too.
+
+Separate "analysis" models include extra detail that distracts, and inevitably misses important abstractions. Furthermore, domains are at least partially understood through the process of working with them.
+
+It's difficult to make a model reflect both the domain and the software design, but it's worth the effort because it makes the model relevant.
