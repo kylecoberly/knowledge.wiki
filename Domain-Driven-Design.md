@@ -35,3 +35,7 @@ Modeling pretty much needs to be done in an OO language because the language nee
 Separate "analysis" models include extra detail that distracts, and inevitably misses important abstractions. Furthermore, domains are at least partially understood through the process of working with them.
 
 It's difficult to make a model reflect both the domain and the software design, but it's worth the effort because it makes the model relevant.
+
+## Isolating the Domain
+
+Take out both UI and infrastructure considerations from domain models.
