@@ -39,3 +39,9 @@ It's difficult to make a model reflect both the domain and the software design, 
 ## Isolating the Domain
 
 Take out both UI and infrastructure considerations from domain models.
+
+## A Model Expressed In Software
+
+* Associations: Associations should say something about the relationship and how its used. For example, you can make "President" and "Country" bi-directional, but you would never say "Which country was George Washington the president of?" Therefore, this should be a unidirectional relationship. If you constrain it by "date range", you can simplify the association even further.
+* Entities: An object that has a unique ID and represents the same thing over time. Keep the entity thin and simple, and use collaborating objects for its complexity.
+* Value Objects: An object that doesn't have a unique ID and can be used interchangeably with another object that has the same attributes. You can even have one instance and just pass references to it (Flywheel). Must either be immutable or never be shared.
