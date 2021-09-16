@@ -1,7 +1,7 @@
 ## Notes
 
 * Written in XML
-* Wrapped around an <svg> element, which has width/height attributes.
+* Wrapped around an `<svg>` element, which has width/height attributes.
 * `<g>` = group
 * `<image x=# y=# width=# height=# xlink:href=url>`
 * `<use x=# y=# width=# height=# xlink:href=id>`
