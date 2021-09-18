@@ -46,3 +46,6 @@ Take out both UI and infrastructure considerations from domain models.
 * Entities: An object that has a unique ID and represents the same thing over time. Keep the entity thin and simple, and use collaborating objects for its complexity.
 * Value Objects: An object that doesn't have a unique ID and can be used interchangeably with another object that has the same attributes. You can even have one instance and just pass references to it (Flywheel). Must either be immutable or never be shared.
 * Services: Stateless verbs in the domain that aren't really entities or value objects. Still use domain language.
+* Modules: Logical groupings of models. Should be small enough that you can wrap your head around everything in it.
+
+When using a language, tool, paradigm, etc., continually ask yourself if it's pulling its weight on the project.
