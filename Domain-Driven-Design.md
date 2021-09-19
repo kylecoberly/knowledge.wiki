@@ -49,3 +49,19 @@ Take out both UI and infrastructure considerations from domain models.
 * Modules: Logical groupings of models. Should be small enough that you can wrap your head around everything in it.
 
 When using a language, tool, paradigm, etc., continually ask yourself if it's pulling its weight on the project.
+
+## The Lifecycle of a Domain Object
+
+### Aggregates
+
+You can control the complexity between parts of a model by treating all of the objects as one unit that can only be accessed from the outside by a single aggregate root. Start by defining a boundary and a root. Nothing outside the boundary can directly reference anything other than the root. Things within the boundary can reference each other and other roots. When you delete the root, you delete everything else in the aggregate at the same time.
+
+### Factories
+
+Wrap creation of aggregates with factories. Clients should know as little as possible about the internal structure of the objects they instantiate. When possible, put the factory method in the aggregate, otherwise it can be a standalone class. Clients should depend on the type, and shouldn't need to know the actual class.
+
+When a class is the type, isn't complicated, and its internals are actually relevant to clients, it's OK to just use constructors directly.
+
+When designing a factory, you also need to determine what happens with errors in the factory.
+
+It's OK for factories to enforce rules ("invariants") between objects within them.
