@@ -65,3 +65,7 @@ When a class is the type, isn't complicated, and its internals are actually rele
 When designing a factory, you also need to determine what happens with errors in the factory.
 
 It's OK for factories to enforce rules ("invariants") between objects within them.
+
+### Repositories
+
+Factories make new objects, repositories retrieve old ones. Keep data retrieval and database concerns out of your models; have them query repositories for fully-reconstituted objects instead. Repositories can either retrieve an object from memory or fetch it from the database if it doesn't have it (the client shouldn't know which one happened). Repositories can also use factories to reconstitute the object. You'll often need separate repositories for each aggregate root, although you can abstract similar items (especially if they share a superclass). These also simplify testing. Use your ubiquitous language in the database too.
