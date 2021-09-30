@@ -69,3 +69,7 @@ It's OK for factories to enforce rules ("invariants") between objects within the
 ### Repositories
 
 Factories make new objects, repositories retrieve old ones. Keep data retrieval and database concerns out of your models; have them query repositories for fully-reconstituted objects instead. Repositories can either retrieve an object from memory or fetch it from the database if it doesn't have it (the client shouldn't know which one happened). Repositories can also use factories to reconstitute the object. You'll often need separate repositories for each aggregate root, although you can abstract similar items (especially if they share a superclass). These also simplify testing. Use your ubiquitous language in the database too.
+
+## Breakthrough
+
+Models are refactored just like code is. Your early attempts are usually naive, and as you better understand the problem by working with it, you need up to update the model. Eventually, you'll come across a major breakthrough in how the model helps express the problem. This may require huge changes to the code, but it's worth it for the extra expressiveness you gain.
