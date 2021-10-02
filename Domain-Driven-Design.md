@@ -1,3 +1,5 @@
+Something being open-ended isn't the same as being random.
+
 ## Knowledge Crunching
 
 * Accountants crunch numbers, modelers crunch knowledge
@@ -73,3 +75,16 @@ Factories make new objects, repositories retrieve old ones. Keep data retrieval 
 ## Breakthrough
 
 Models are refactored just like code is. Your early attempts are usually naive, and as you better understand the problem by working with it, you need up to update the model. Eventually, you'll come across a major breakthrough in how the model helps express the problem. This may require huge changes to the code, but it's worth it for the extra expressiveness you gain.
+
+## Making Implicit Concepts Explicit
+
+* Listen to the language experts use. Do they use succinct terms that hide a lot of complexity? Do they keep correcting your word choice? Are their phrases you use that make them feel like you get it?
+* Scrutinize the parts of the model that are the most awkward, or seem to break the fastest when requirements change
+* Contemplate contradictions. When two experts say conflicting things, look for the overlap.
+* Read books and look at the abstractions the industry already uses
+
+Object concepts that are non-obvious:
+
+* Constraints. When there's an invariant (you can't fill a bucket more than its capacity), that can become a part of the model. Move constraint logic into independent methods to keep the actual task method more focused. This also allows it to grow and become complex independently from the actual operation. You'll know a constraint has outgrown its object when it requires data that doesn't naturally fit with the object, there are similar rules in multiple objects, or there are a lot of conversations around the constraints but the implementations are tucked into procedures.
+* Processes. While you generally don't model processes as objects, they may central enough to the design that they warrant from having their own objects (like strategies). Is the process something domain experts talk about?
+* Specifications. These are FP predicates that you can represent as objects.
