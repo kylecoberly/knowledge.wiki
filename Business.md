@@ -25,6 +25,7 @@
 * [[Noise]] - HBR
 * [[Training]]
 * [[Shape Up]]
+* [[Brief Guide To Resource Management]]
 
 ## Accounting & Finance
 
