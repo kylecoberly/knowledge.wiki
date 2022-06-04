@@ -13,6 +13,7 @@
 * [[lodash]]
 * [[TypeScript]]
 * [[Programming TypeScript]] - Boris Cherny
+* [[Effective TypeScript]] - Dan Vanderkam
 * [[Service Worker]]
 
 ## Node
