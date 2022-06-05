@@ -50,3 +50,77 @@ Differences between type and value code:
 * Type declarations and type assertions achieve the same thing, but one makes your code typesafe and the other overrules the typechecker
 * Use return types to cast a return value as a type, not `as`!
 * `as` will cast if one type is a subset of another, but not otherwise.
+* Excess property checking only happens if you create an object literal and then try to widen it. This is to help catch things like property misspellings, but isn't normally part of structural type checking. To get around this when needed, you can create the wider object and then assign it to a narrower type. You can also opt out of this by specifying additional unknown properties:
+
+```ts
+const someObject = {
+  someKnownProperty: number;
+  someOptionalProperty?: boolean;
+  [someUnknownProperty: string]: string;
+}
+```
+
+* TS's type-system isn't "sound" (prevents all run-time errors). Reason and Elm are.
+* Use function signatures for function expressions instead of function declarations with inline types
+* Use `typeof` to extend types:
+
+```ts
+const fetchPokemon: typeof fetch = fetch(whatever)
+```
+
+* Don't use the `I` prefix for interfaces
+* The difference between type aliases and interfaces:
+  * Only type aliases can be compound (unions and intersections)
+  * Only type aliases can use advanced features like conditional and mapped types
+  * Only interfaces can use "declaration merging" (declaring the same interface multiple times to augment it). This gets used if someone needs to add something to your interface.
+* To factor out repetition in your code, use named types, unions, intersections, mapped types:
+
+```ts
+type SomeObjectType = {
+  [T in "someProperty" | "someOtherProperty"]: SomeOtherObjectType[T];
+}
+// or
+type SomeObjectType = Pick<SomeOtherObjectType, "someProperty" | "someOtherProperty">
+```
+
+* Mapped types are the equivalent of looping over a type. `Pick` is the built-in for that.
+* Indexed types pull only the values out of a type:
+
+```ts
+type AllPossibleValues = SomeObjectType["someProperty"]
+```
+
+* You can get a union of all of the keys of a type with `keyof`:
+
+```ts
+type SomeObjectType = {
+  [T in keyof SomeOtherObjectType]?: SomeOtherObjectType[T]; // Makes all of the types optional
+}
+```
+
+* Generics are functions for types. You can constrain them with `extends`. Do this to ensure that the type is _at least_ something. It shouldn't be possible to pass in an illegal generic.
+* Types should be as DRY as code
+* An index signature is used for dynamic properties of objects:
+
+```ts
+type SomeType = {
+  [someProperty: string]: string | boolean | whatever;
+}
+```
+
+* There are almost always better alternatives to index signatures. They're always optional, they're very widely typed, the language server can't help you much. Use them for truly unknown dynamic data (like reading a CSV).
+* For associative arrays, use the built-in `Map`.
+* For generic structured collections of data, use `Record`
+* Don't use numbers as index types, they always get coerced to strings at runtime. Use arrays instead.
+* If an array shouldn't be mutable, make it `readonly`: `const ages: readonly number[] = [1, 2, 3]`
+* Function parameters that aren't mutated should be marked as `readonly`
+* `DeepReadonly` is in `ts-essentials`
+* Mapped types can be used to keep values and types that evolve over time synchronized
+* Rely on type inference as much as possible. Places TS can't infer the type:
+  * Function parameters where the function type isn't declared (either explicitly or because it's a callback)
+  * Function parameters that don't have a default type
+* Places you should annotate the type anyway:
+  * Declaring object literals (takes advantage of excess property checking)
+  * Return types (Helps consumers type correctly, protects against implementation errors)
+* In TS, a variable's value can change but its type generally does not. If you're in a situation where you would need to change the type or make it a union, you should probably just make a new variable.
+* You usually have to check what a union type is before you can do anything with it
