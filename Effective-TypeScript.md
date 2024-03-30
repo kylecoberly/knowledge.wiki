@@ -124,3 +124,22 @@ type SomeType = {
   * Return types (Helps consumers type correctly, protects against implementation errors)
 * In TS, a variable's value can change but its type generally does not. If you're in a situation where you would need to change the type or make it a union, you should probably just make a new variable.
 * You usually have to check what a union type is before you can do anything with it
+* At runtime, a variable has a single value; at static type-checking time, it has a set of possible values
+* When you give a variable a value, TS needs to decide what set of values should be in its type. This process is called widening.
+* `const` makes something a literal type, but that doesn't work on arrays and objects. Those are inferred pretty widely (as if they were defined with `let`) unless you use `as const`. `as const` can be used on individual values or on the entire object.
+* Types are narrowed (such as removing `null` from a type) with conditionals. Throwing or returning if something is a type also narrows it for the rest of the body. Tools for narrowing:
+  * `instanceof` - `if (someObject instanceof SomeJSType)`
+  * `typeof` - `if (typeof someObject === SomeJSType)`
+  * `in` - `if (someKey in someObject)`
+  * Discriminated/tagged unions - `if (someObject.kind === "some category")`
+  * User-defined type guard (used to preserve narrowing in functional chains) - `function isSomething(maybeSomething: Anything): maybeSomething is Something { return maybeSomething.kind === "something" }`
+* Watch out for trying to narrow by asserting a falsy value (eg `if (!someVariable)`). `0`, `""`, and `false` are all falsy, so you can't do this to get `number`, `string`, or `boolean` out of a type.
+* Don't build objects in steps - build them all at once, using tools like spread as needed
+* You can build objects with conditional types with boolean operators and spread `{...(someFlag ? { someProperty: true } : {})}`
+* Use `async` for any async function, even if you're not using `await`
+* Types are generally determined when they're introduced, not when they're used
+* Try to make errors happen at the definition site, not the call site (eg, by annotating return types of functions)
+* Lodash's `Dictionary<SomeType>` type is the same as `Record<string, string>`
+* Don't allow any invalid types (eg there can be a combination of properties that result in illegal values). Use discriminated unions to model discrete correct states instead.
+* It's normal to be looser with input types to a function but stricter with output types
+* Don't put type information in comments, it can and will get out of sync

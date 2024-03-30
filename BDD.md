@@ -1,5 +1,16 @@
 ## BDD
 
+## Focusing On Value
+
+BDD is:
+
+* Exploring desired system behavior with examples in conversations
+* Formalizing examples into automated tests to guide development
+
+Most BDD stuff focuses on the latter, but the former is more difficult. BDD uses examples rather than abstract specs.
+
+Most teams lay sprints and Scrum rituals over the work as they've always done it. They commit to big projects, detail the scope in a requirements document, convert those requirements into a backlog, and don't deliver potentially shippable product increments. Testers and product people are bored early on, and overwhelmed later on.
+
 Superior to TDD because it marks actual progress in the development of the system. TDD tests components, BDD tests features.
 
 ### Tips
